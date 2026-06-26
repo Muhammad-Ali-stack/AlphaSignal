@@ -11,8 +11,8 @@ load_dotenv()
 groq_client = AsyncGroq(api_key=os.getenv("GROQ_API_KEY"))
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
-GROQ_MODEL = "llama-4-scout-17b-16e-instruct"
-GEMINI_MODEL = "gemini-1.5-flash"
+GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
+GEMINI_MODEL = "gemini-2.0-flash"
 
 SYSTEM_PROMPT = """You are AlphaSignal, an expert financial analyst specializing in 
 earnings call analysis. Your job is to analyze earnings call transcripts and predict 

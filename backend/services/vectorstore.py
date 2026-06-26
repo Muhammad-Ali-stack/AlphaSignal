@@ -84,18 +84,19 @@ async def retrieve_context(ticker: str, query: str, top_k: int = 6) -> str:
     client = await get_client()
     embedder = get_embedder()
     query_vector = embedder.encode(query).tolist()
-    results = await client.search(
+    results = await client.query_points(
         collection_name=COLLECTION,
-        query_vector=query_vector,
+        query=query_vector,
         query_filter=Filter(must=[FieldCondition(key="ticker", match=MatchValue(value=ticker))]),
         limit=top_k
     )
-    if not results:
+    points = results.points
+    if not points:
         return ""
-    results.sort(key=lambda r: (r.payload["date"], r.payload["chunk_idx"]), reverse=True)
+    points.sort(key=lambda r: (r.payload["date"], r.payload["chunk_idx"]), reverse=True)
     return "\n\n---\n\n".join([
         f"[{r.payload['date']} | chunk {r.payload['chunk_idx']}]\n{r.payload['text']}"
-        for r in results
+        for r in points
     ])
 
 
