@@ -54,40 +54,37 @@ Frontend at: http://localhost:5173
 |--------|-------|-------------|
 | POST | `/api/ingest` | Fetch & embed earnings calls from SEC EDGAR |
 | POST | `/api/analyze` | Run LLM analysis → signal prediction |
-| GET | `/api/evaluate/{ticker}` | Accuracy + F1 vs actual price movement |
+| GET | `/api/evaluate/{ticker}` | Accuracy + F1 vs. actual price movement |
 | GET | `/health` | System health check |
 
 ---
 
-## How it works
-
-```
+## How It Works
 SEC EDGAR (free) → 8-K filings → transcript text
-       ↓
+↓
 Chunked + embedded (all-MiniLM-L6-v2) → Qdrant vector store
-       ↓
+↓
 RAG retrieval → relevant context chunks
-       ↓
+↓
 Groq / Gemini LLM → structured JSON analysis
-       ↓
+↓
 Signal: UP / DOWN / NEUTRAL + confidence + reasoning
-       ↓
+↓
 yfinance → actual price movement → accuracy evaluation
-```
 
 ---
 
 ## Free API Keys
 
-- **Groq** (primary LLM, no credit card): https://console.groq.com
-- **Google AI Studio** (Gemini fallback, 1M context): https://aistudio.google.com
+- **Groq** (primary LLM, no credit card required): https://console.groq.com
+- **Google AI Studio** (Gemini fallback, 1M token context): https://aistudio.google.com
 
 ---
 
 ## Accuracy
 
-Stock movement prediction is hard — industry benchmarks range from 47–63% accuracy.
-AlphaSignal uses RAG to ground predictions in actual transcript content rather than
-parametric LLM knowledge, improving signal quality over zero-shot approaches.
+Stock movement prediction is inherently hard — industry benchmarks typically range from 47–63% accuracy.
 
-Run `/api/evaluate/{ticker}` after ingesting data to see your own accuracy metrics.
+AlphaSignal uses RAG to ground predictions in actual transcript content rather than relying on parametric LLM knowledge, which improves signal quality over naive zero-shot approaches.
+
+Run `/api/evaluate/{ticker}` after ingesting data to see live accuracy and F1 metrics for your own tickers.
